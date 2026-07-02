@@ -33,22 +33,17 @@ const techStack = [
   { icon: SiClaude, name: 'Claude AI', color: '#00B8D9' },
 ]
 
+// ── STATIC FEATURED PROJECTS — shown on the Home page ──
 const featuredProjects = [
   {
-   _id: "1",
-    title: "Hospital Management System",
-    desc: "Developed a full-stack Hospital Management System using Angular, Java, Spring Boot, and MySQL. The application enables patient registration, appointment scheduling, doctor management, medical records, billing, and secure user authentication with role-based access for administrators, doctors, and receptionists.",
-    tags: [
-    "Angular",
-    "Java",
-    "Spring Boot",
-    "Spring",
-    "MySQL"
-  ],
-  category: "Full Stack",
-  github: "",
-  live: "",
-  featured: true,
+    _id: '1',
+    title: 'Hospital Management System',
+    desc: 'Developed a full-stack Hospital Management System using Angular, Java, Spring Boot, and MySQL. The application enables patient registration, appointment scheduling, doctor management, medical records, billing, and secure user authentication with role-based access for administrators, doctors, and receptionists.',
+    tags: ['Angular', 'Java', 'Spring Boot', 'MySQL'],
+    category: 'Full Stack',
+    github: '',
+    live: '',
+    featured: true,
     gradient: 'from-amber-500/10 to-orange-500/10',
   },
   {
@@ -74,7 +69,7 @@ const featuredProjects = [
     gradient: 'from-yellow-500/10 to-amber-500/10',
   },
   {
-     _id: '4',
+    _id: '4',
     title: 'Portfolio Website',
     desc: 'This personal portfolio — built with React, Tailwind CSS, and Vite, featuring smooth animations, a fully responsive layout, and dynamic routing.',
     tags: ['React', 'Tailwind CSS', 'Vite'],
@@ -83,7 +78,7 @@ const featuredProjects = [
     live: '',
     featured: false,
     gradient: 'from-yellow-500/10 to-amber-500/10',
-  }
+  },
 ]
 
 const services = [
@@ -125,21 +120,22 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
 
-            <div className="order-2 lg:order-1 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <div className="order-1 flex flex-col items-center lg:items-start text-center lg:text-left w-full">
               <div className="inline-flex items-center gap-2 border border-amber-500/30 bg-amber-500/5 px-3 sm:px-4 py-2 mb-6 sm:mb-8">
                 <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0" />
                 <span className="font-mono text-[10px] sm:text-xs text-amber-500 tracking-widest whitespace-nowrap">AVAILABLE FOR WORK</span>
               </div>
 
+              {/* ── NAME — always shown above the role/typewriter, on every screen size ── */}
               <h1 className="font-display font-bold leading-none mb-5 sm:mb-6 w-full">
                 <span className="text-muted font-mono text-sm sm:text-base font-normal block mb-2 sm:mb-3">
                   Hello, I'm
                 </span>
-                <span className="text-4xl xs:text-5xl sm:text-6xl xl:text-7xl text-white block">
+                <span className="text-4xl xs:text-5xl sm:text-6xl xl:text-7xl text-white block break-words">
                   Suraj
                 </span>
                 <span
-                  className="text-4xl xs:text-5xl sm:text-6xl xl:text-7xl block bg-clip-text text-transparent"
+                  className="text-4xl xs:text-5xl sm:text-6xl xl:text-7xl block bg-clip-text text-transparent break-words"
                   style={{ backgroundImage: 'linear-gradient(135deg, #F59E0B 0%, #F97316 60%, #EF4444 100%)' }}
                 >
                   Thorat
@@ -181,14 +177,16 @@ export default function Home() {
                 <span className="font-mono text-[10px] sm:text-xs text-muted whitespace-nowrap">FIND ME ON</span>
                 <div className="flex-1 h-px bg-border min-w-0" />
                 {[
-                  { icon: FiGithub, href: 'https://github.com/SurajT347' },
-                  { icon: FiLinkedin, href: 'https://www.linkedin.com/in/suraj-thorat-051104355/' },
-                ].map(({ icon: Icon, href }, i) => (
+                  { icon: FiGithub, href: 'https://github.com/SurajT347', label: 'GitHub profile' },
+                  { icon: FiLinkedin, href: 'https://www.linkedin.com/in/suraj-thorat-051104355/', label: 'LinkedIn profile' },
+                ].map(({ icon: Icon, href, label }, i) => (
                   <a
                     key={i}
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={label}
+                    title={label}
                     className="w-8 h-8 sm:w-9 sm:h-9 border border-border flex items-center justify-center text-muted hover:border-amber-500 hover:text-amber-500 transition-all duration-300 shrink-0"
                   >
                     <Icon size={15} />
@@ -197,12 +195,15 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
-              <div className="relative mt-6 mb-8 sm:mt-0 sm:mb-0">
+            <div className="order-2 flex justify-center lg:justify-end w-full">
+              {/* Extra top/right padding so the floating badge below never overlaps
+                  the card content, even on very narrow screens (<420px) that fall
+                  just below the xs breakpoint. */}
+              <div className="relative mt-6 mb-10 sm:mt-0 sm:mb-4 pb-6 pr-3 max-w-full">
                 <div className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 w-full h-full border border-amber-500/20 pointer-events-none" />
                 <div className="absolute -bottom-3 -left-3 sm:-bottom-4 sm:-left-4 w-full h-full border border-orange-500/20 pointer-events-none" />
 
-                <div className="relative w-56 xs:w-64 sm:w-72 md:w-80 bg-card border border-border p-4 sm:p-6 animate-float">
+                <div className="relative w-56 xs:w-64 sm:w-72 md:w-80 max-w-full bg-card border border-border p-4 sm:p-6 animate-float">
                   <div
                     className="w-full h-32 xs:h-40 sm:h-48 border border-border flex items-center justify-center mb-4 sm:mb-6 relative overflow-hidden"
                     style={{ background: 'linear-gradient(135deg, rgba(245,158,11,0.1), rgba(249,115,22,0.2))' }}
@@ -229,7 +230,8 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="absolute -bottom-5 -right-3 sm:-bottom-6 sm:-right-6 bg-surface border border-border px-3 sm:px-4 py-1.5 sm:py-2 shadow-xl">
+                {/* z-20 + higher relative offsets keep this clear of the tag row on narrow screens */}
+                <div className="absolute bottom-0 right-0 z-20 bg-surface border border-border px-3 sm:px-4 py-1.5 sm:py-2 shadow-xl">
                   <p className="font-mono text-[9px] sm:text-[10px] text-muted">Experience</p>
                   <p className="font-display font-bold text-amber-500 text-lg sm:text-xl">2 Years+</p>
                 </div>
@@ -246,7 +248,7 @@ export default function Home() {
           {[...techStack, ...techStack].map(({ icon: Icon, name, color }, i) => (
             <div key={i} className="flex items-center gap-2 sm:gap-3 shrink-0">
               <Icon size={18} style={{ color }} />
-              <span className="font-mono text-xs sm:text-sm text-muted">{name}</span>
+              <span className="font-mono text-xs sm:text-sm text-muted whitespace-nowrap">{name}</span>
               <span className="text-border mx-2 sm:mx-4">·</span>
             </div>
           ))}
@@ -325,16 +327,33 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-2 sm:gap-3">
-          {['JavaScript (ES6+)', 'REST APIs', 'Git & GitHub', 'JWT Auth', 'Redux Toolkit',
-            'Tailwind CSS', 'Postman', 'MongoDB Atlas', 'Mongoose ODM', 'Multer', 'bcrypt'].map(s => (
-            <span
-              key={s}
-              className="font-mono text-[10px] sm:text-xs px-2.5 sm:px-3 py-1 sm:py-1.5 border border-amber-500/20 text-amber-500/80 bg-amber-500/5 hover:border-amber-500/50 hover:text-amber-500 transition-all duration-200 cursor-default"
-            >
-              {s}
-            </span>
-          ))}
+        <style>{`
+          @keyframes marqueeReverse {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+          }
+          .marquee-inner-reverse {
+            animation: marqueeReverse 18s linear infinite;
+          }
+          .marquee-inner-reverse:hover {
+            animation-play-state: paused;
+          }
+        `}</style>
+
+        <div className="overflow-hidden border-y border-border py-3 sm:py-4 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
+          <div className="marquee-inner-reverse flex items-center gap-2 sm:gap-3 w-max">
+            {[...Array(2)].flatMap((_, dup) =>
+              ['JavaScript (ES6+)', 'REST APIs', 'Git & GitHub', 'JWT Auth', 'Redux Toolkit',
+                'Tailwind CSS', 'Postman', 'MongoDB Atlas', 'Mongoose ODM', 'Multer', 'bcrypt'].map(s => (
+                <span
+                  key={`${s}-${dup}`}
+                  className="font-mono text-[10px] sm:text-xs px-2.5 sm:px-3 py-1 sm:py-1.5 border border-amber-500/20 text-amber-500/80 bg-amber-500/5 whitespace-nowrap shrink-0 cursor-default"
+                >
+                  {s}
+                </span>
+              ))
+            )}
+          </div>
         </div>
       </section>
 
@@ -364,13 +383,15 @@ export default function Home() {
           </div>
 
           <div className="space-y-4 sm:space-y-6">
-            {featuredProjects.map(({ num, title, desc, tags, github, live, gradient }) => (
+            {featuredProjects.map(({ _id, title, desc, tags, github, live, gradient }, i) => (
               <div
-                key={num}
+                key={_id}
                 className={`bg-gradient-to-r ${gradient} border border-border p-5 sm:p-8 card-hover group`}
               >
                 <div className="flex flex-col md:flex-row md:items-center gap-4 sm:gap-6">
-                  <span className="font-mono text-2xl sm:text-4xl font-bold text-border shrink-0">{num}</span>
+                  <span className="font-mono text-2xl sm:text-4xl font-bold text-border shrink-0">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
 
                   <div className="flex-1 min-w-0">
                     <h3 className="font-display font-bold text-white text-lg sm:text-2xl mb-1 sm:mb-2 group-hover:text-amber-500 transition-colors duration-300">
@@ -386,24 +407,35 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-                    <a
-                      href={github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-9 h-9 sm:w-10 sm:h-10 border border-border flex items-center justify-center text-muted hover:border-amber-500 hover:text-amber-500 transition-all duration-300"
-                    >
-                      <FiGithub size={15} />
-                    </a>
-                    <a
-                      href={live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-9 h-9 sm:w-10 sm:h-10 border border-border flex items-center justify-center text-muted hover:border-amber-500 hover:text-amber-500 transition-all duration-300"
-                    >
-                      <FiExternalLink size={15} />
-                    </a>
-                  </div>
+                  {/* Only render icons that have a real URL — no dead links, and each is accessible */}
+                  {(github || live) && (
+                    <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+                      {github && (
+                        <a
+                          href={github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${title} source code on GitHub`}
+                          title={`View ${title} source code on GitHub`}
+                          className="w-9 h-9 sm:w-10 sm:h-10 border border-border flex items-center justify-center text-muted hover:border-amber-500 hover:text-amber-500 transition-all duration-300"
+                        >
+                          <FiGithub size={15} />
+                        </a>
+                      )}
+                      {live && (
+                        <a
+                          href={live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View live demo of ${title}`}
+                          title={`View live demo of ${title}`}
+                          className="w-9 h-9 sm:w-10 sm:h-10 border border-border flex items-center justify-center text-muted hover:border-amber-500 hover:text-amber-500 transition-all duration-300"
+                        >
+                          <FiExternalLink size={15} />
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
